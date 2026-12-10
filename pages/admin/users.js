@@ -133,6 +133,7 @@ export default function AdminUsers() {
 
         <thead>
           <tr style={{ textAlign: "left", borderBottom: "2px solid #D6E4E5" }}>
+            <th style={{ padding: "0.5rem" }}>N°</th>
             <th style={{ padding: "0.5rem" }}>Utilisateur</th>
             <th>Plan</th>
             <th>Lettres</th>
@@ -141,9 +142,10 @@ export default function AdminUsers() {
           </tr>
         </thead>
         <tbody>
-          {users.map((u) => (
+          {users.map((u, i) => (
             <Fragment key={u.id}>
               <tr style={{ borderBottom: "1px solid #D6E4E5" }}>
+                <td style={{ padding: "0.5rem", fontWeight: 600 }}>{i + 1}</td>
                 <td style={{ padding: "0.5rem" }}>
                   <strong>{u.full_name || "(sans nom)"}</strong>
                   <br />
@@ -179,7 +181,7 @@ export default function AdminUsers() {
               </tr>
               {expandedUser === u.id && (
                 <tr>
-                  <td colSpan={5} style={{ background: "#F7FAFA", padding: "1rem" }}>
+                  <td colSpan={6} style={{ background: "#F7FAFA", padding: "1rem" }}>
                     <strong>Documents (métadonnées uniquement) :</strong>
                     <ul>
                       {docs.map((d) => (
@@ -193,6 +195,7 @@ export default function AdminUsers() {
                     {revealedDoc && (
                       <div className="result">
                         <p className="meta">Document {revealedDoc.id} — consultation enregistrée dans l'audit log</p>
+                        <p className="meta">{users.length} utilisateur(s)</p>
                         <pre>{revealedDoc.generated_text}</pre>
                       </div>
                     )}
